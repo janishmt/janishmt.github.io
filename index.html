@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Janis Hamitouche · Développeur</title>
+<meta name="description" content="Portfolio de Janis Hamitouche, étudiant en Master 2 Réseaux et Systèmes Autonomes : applications mobiles Flutter et Android, back-end Java, IA Monte-Carlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+img{max-width:100%}
+/* Layout : colonne unique alignée à gauche ; chaque projet = texte + bande de captures d'écran mobiles */
+:root {
+  --bg: #F5F6F4;
+  --surface: #FFFFFF;
+  --ink: #15181C;
+  --muted: #5C6470;
+  --line: #DCE0DC;
+  --accent: #0E7A68;
+  --accent-soft: #DDEFEA;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101315; --surface: #181C1F; --ink: #E9ECEA; --muted: #9AA3AB;
+    --line: #283033; --accent: #45C2A9; --accent-soft: #15302B; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101315; --surface: #181C1F; --ink: #E9ECEA; --muted: #9AA3AB;
+  --line: #283033; --accent: #45C2A9; --accent-soft: #15302B; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 1rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 3rem 4rem; display: grid; gap: 4.5rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.mono { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); }
+.label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+.hero img { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+.hero .role { font-family: var(--display); font-weight: 500; font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: var(--muted); margin-top: 0.4rem; }
+.intro { grid-column: 1 / -1; max-width: 62ch; font-size: 1.08rem; display: grid; gap: 1rem; }
+.status { display: inline-flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; padding: 0.7rem 1rem; background: var(--accent-soft); border-radius: 10px; color: var(--ink); font-size: 0.95rem; }
+.status strong { color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.95rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.92rem; font-family: var(--body); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+
+/* Sommaire des projets */
+.section-head { display: grid; gap: 0.5rem; margin-bottom: 1.6rem; }
+.section-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.toc a { display: grid; gap: 0.35rem; padding: 0 0 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--ink); }
+.toc a:hover { border-color: var(--accent); }
+.toc img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--line); margin-bottom: 0.6rem; }
+.toc b, .toc span, .toc i { padding-inline: 1.1rem; }
+.toc a { position: relative; }
+.toc a.pro { border: 2px solid var(--accent); }
+.toc em { position: absolute; top: 0.6rem; left: 0.6rem; font-style: normal; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--accent); color: var(--bg); padding: 0.2rem 0.5rem; border-radius: 4px; }
+.toc i { font-style: normal; font-weight: 600; font-size: 0.88rem; color: var(--accent); }
+.toc b { font-family: var(--display); font-size: 1.15rem; font-weight: 700; }
+.toc span { color: var(--muted); font-size: 0.9rem; }
+
+/* Projet */
+.project { display: grid; gap: 1.6rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.project-head { display: grid; gap: 0.55rem; }
+.project-head h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.01em; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags li { list-style: none; font-family: var(--mono); font-size: 0.74rem; padding: 0.2rem 0.55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); }
+.tags { padding: 0; margin: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; }
+.cols > div { min-width: 0; display: grid; gap: 1.4rem; align-content: start; }
+.block { display: grid; gap: 0.5rem; }
+.block h4 { margin: 0; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.block ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.block p { max-width: 62ch; }
+.lead { font-size: 1.05rem; max-width: 62ch; }
+
+/* Captures mobiles */
+.shots { display: flex; gap: 0.9rem; overflow-x: auto; padding-bottom: 0.6rem; scroll-snap-type: x proximity; }
+.shot { flex: 0 0 auto; width: 168px; display: grid; gap: 0.4rem; scroll-snap-align: start; margin: 0; }
+.shot img, .shot video { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); display: block; }
+.shot figcaption { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+.wide { margin: 0; display: grid; gap: 0.4rem; }
+.wide img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #FFFFFF; }
+
+/* Tableau IA */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td:first-child { font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+
+/* Compétences */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.skill { padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); display: grid; gap: 0.5rem; align-content: start; }
+.skill h3 { font-size: 1.05rem; }
+.skill .what { font-size: 0.93rem; }
+.skill .proof { font-size: 0.85rem; color: var(--muted); }
+.skill .proof span { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-right: 0.3rem; }
+.skill .tech { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.5rem; }
+.more { margin-top: 1rem; }
+
+/* Contact */
+.contact { display: grid; gap: 1rem; max-width: 62ch; }
+.mail { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.mail code { font-family: var(--mono); font-size: 0.95rem; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); user-select: all; }
+footer { color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 820px) {
+  .cols, .toc, .skills { grid-template-columns: minmax(0, 1fr); }
+  .cols { gap: 1.6rem; }
+}
+@media (max-width: 520px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .hero img { width: 96px; height: 96px; }
+  .wrap { gap: 3.5rem; padding-block: 2rem 3rem; }
+  .shot { width: 140px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <img src="media/janis.jpg" alt="Photo de Janis Hamitouche">
+    <div>
+      <p class="label">Portfolio développeur</p>
+      <h1>Janis Hamitouche</h1>
+      <p class="role">Développeur full stack · Master Réseaux et Systèmes Autonomes</p>
+    </div>
+    <div class="intro">
+      <p>Je suis étudiant en Master 2 Informatique <strong>Réseaux et Systèmes Autonomes</strong> à l'Université Paris Cité. J'ai développé des <strong>applications mobiles</strong> (Flutter, Android), un <strong>back-end Java</strong> et des <strong>IA de jeu par simulation</strong>, en équipe et avec des livrables de génie logiciel.</p>
+      <p class="status"><strong>Recherche un stage de fin d'études</strong> 6 mois · dès le 8 février 2027 · Île-de-France</p>
+      <div class="links">
+        <a class="btn" href="#projets">Voir les projets</a>
+        <a class="btn" href="#contact">Me contacter</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="projets" aria-labelledby="projets-titre">
+    <div class="section-head">
+      <p class="label">Projets</p>
+      <h2 id="projets-titre">Trois projets, trois façons de développer</h2>
+      <p class="mono">Cliquez sur un projet pour l'ouvrir.</p>
+    </div>
+    <nav class="toc" aria-label="Projets">
+      <a href="#maires-citoyens" class="pro"><em>Projet en entreprise</em><img src="media/maires_accueil.webp" alt="" loading="lazy" style="object-position: center 20%"><b>Maires &amp; Citoyens</b><span>Application mobile en production, vendue aux mairies · stage de 6 mois chez BEERUS TECH</span><i>Voir le projet →</i></a>
+      <a href="#eyetrek"><img src="media/eyetrek_module.jpg" alt="" loading="lazy" style="object-position: center 55%"><b>EyeTrek</b><span>Module d'urgence Android avec détection de chute</span><i>Voir le projet →</i></a>
+      <a href="#pickomino"><img src="media/pickomino_jeu.jpg" alt="" loading="lazy" style="object-position: top left"><b>Pickomino</b><span>Jeu de dés et IA Monte-Carlo en Python</span><i>Voir le projet →</i></a>
+    </nav>
+  </section>
+
+  <section aria-labelledby="comp-titre">
+    <div class="section-head">
+      <p class="label">Compétences</p>
+      <h2 id="comp-titre">Ce que je sais faire</h2>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <h3>Développement mobile multiplateforme</h3>
+        <p class="what">Écrans Flutter fidèles aux maquettes Figma, navigation, interfaces adaptées à toutes les tailles d'écran (MediaQuery, ScreenUtil).</p>
+        <p class="proof"><span>Projet</span> Maires &amp; Citoyens</p>
+        <p class="tech">Flutter, Dart, Figma</p>
+      </div>
+      <div class="skill">
+        <h3>Architecture MVC et intégration d'API</h3>
+        <p class="what">Contrôleurs et gestion d'état, requêtes HTTP (GET, POST, PATCH) vers une API REST en JSON, cohérence des données entre l'interface et le back-end (ajout dynamique d'alertes).</p>
+        <p class="proof"><span>Projet</span> Maires &amp; Citoyens</p>
+        <p class="tech">GetX, http, API REST, JSON</p>
+      </div>
+      <div class="skill">
+        <h3>Développement Android natif</h3>
+        <p class="what">Activités Android, capteurs (accéléromètre), localisation GPS, appels et SMS, demandes de permissions, layouts XML.</p>
+        <p class="proof"><span>Projet</span> EyeTrek</p>
+        <p class="tech">Java, Android Studio</p>
+      </div>
+      <div class="skill">
+        <h3>IA par simulation et expérimentation</h3>
+        <p class="what">Joueurs Monte-Carlo de niveaux croissants, comparaison des stratégies par tournoi, réglage du nombre de simulations, campagnes de tests automatisées.</p>
+        <p class="proof"><span>Projet</span> Pickomino</p>
+        <p class="tech">Python, Pygame, Pandas</p>
+      </div>
+      <div class="skill">
+        <h3>Conception et génie logiciel</h3>
+        <p class="what">Cahier des charges, cahier des recettes, plan de tests, diagrammes UML de classes et de séquence, cycle en V, travail en sprints.</p>
+        <p class="proof"><span>Projet</span> EyeTrek, Pickomino</p>
+        <p class="tech">UML, SVN, Git / GitHub, Scrum</p>
+      </div>
+      <div class="skill">
+        <h3>Autonomie et apprentissage rapide</h3>
+        <p class="what">Flutter et Dart appris en deux semaines, documentation technique en anglais, puis développement en autonomie complète en télétravail.</p>
+        <p class="proof"><span>Projet</span> Maires &amp; Citoyens</p>
+        <p class="tech">Udemy, documentation Flutter</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="project" id="maires-citoyens" aria-labelledby="mc-titre">
+    <div class="project-head">
+      <p class="mono">Stage · BEERUS TECH · mai – octobre 2024 · 6 mois</p>
+      <h3 id="mc-titre">Maires &amp; Citoyens</h3>
+      <p class="status"><strong>Projet en entreprise</strong> 6 mois de stage sur une application en production, vendue aux mairies</p>
+      <ul class="tags"><li>Flutter</li><li>GetX</li><li>Java</li><li>MVC</li><li>API REST · JSON</li><li>SQL</li><li>Git / GitHub</li><li>Figma</li><li>Scrum</li></ul>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="lead">Refonte de <a href="https://mairesetcitoyens.fr/special-mairie" target="_blank" rel="noopener">Maires &amp; Citoyens</a>, l'application qui relie les élus d'une commune à leurs habitants : alertes, signalements, sondages, actualités, messagerie avec la mairie. Le client est l'entreprise qui la commercialise auprès des mairies.</p>
+        <div class="block">
+          <h4>Mon rôle</h4>
+          <ul>
+            <li>Front-end en <strong>Flutter</strong>, à partir d'une maquette <strong>Figma</strong> : accueil, connexion, « Ma commune » (carte Google Maps, annuaire, équipe municipale, photos), barre de navigation.</li>
+            <li>Back-end en <strong>Java</strong> selon le pattern <strong>MVC</strong>, requêtes <strong>SQL</strong>.</li>
+            <li>Consommation de l'<strong>API REST</strong> entre l'application et le serveur, tests unitaires, Git / GitHub.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>Équipe</h4>
+          <p>4 personnes en Scrum : un Product Owner, un designer UI/UX et deux développeurs, dont moi.</p>
+        </div>
+        <div class="block">
+          <h4>Difficulté et solution</h4>
+          <p>Le widget <strong>Alertes</strong> devait afficher les alertes émises pour la commune, comme les alertes météo, reçues de l'API en JSON. J'ai centralisé leur récupération dans un contrôleur <strong>GetX</strong> : le widget se met à jour seul quand les données changent, et l'accès à l'API reste séparé de l'interface.</p>
+        </div>
+      </div>
+      <div>
+        <div class="shots" tabindex="0" aria-label="Captures de Maires &amp; Citoyens">
+          <figure class="shot"><video src="media/maires_demo.mp4" controls muted playsinline preload="metadata" poster="media/maires_accueil.webp"></video><figcaption>Démo · 33 s</figcaption></figure>
+          <figure class="shot"><img src="media/maires_connexion.webp" alt="Écran de connexion" loading="lazy"><figcaption>Connexion</figcaption></figure>
+          <figure class="shot"><img src="media/maires_commune.webp" alt="Écran Ma commune" loading="lazy"><figcaption>Ma commune</figcaption></figure>
+          <figure class="shot"><img src="media/maires_coordonnees.webp" alt="Coordonnées de la mairie avec carte" loading="lazy"><figcaption>Coordonnées</figcaption></figure>
+        </div>
+        <div class="block">
+          <h4>Ce que j'en retiens</h4>
+          <ul>
+            <li>Intégrer des API REST dans une app mobile et gérer l'état avec GetX.</li>
+            <li>Traduire une maquette Figma en écrans fidèles.</li>
+            <li>Travailler en équipe produit sur une application vendue à de vrais clients.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="project" id="eyetrek" aria-labelledby="et-titre">
+    <div class="project-head">
+      <p class="mono">Projet L2N2 · Université Paris Cité · 12 semaines · ~97 h consignées</p>
+      <h3 id="et-titre">EyeTrek · module d'urgence</h3>
+      <ul class="tags"><li>Java</li><li>Android</li><li>Accéléromètre</li><li>GPS</li><li>Permissions</li><li>UML</li><li>SVN</li></ul>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="lead">EyeTrek est une application Android d'aide à la randonnée, enrichie par plusieurs promotions d'étudiants. Notre équipe de 4 y a ajouté un <strong>module d'urgence</strong> qui alerte les secours, même quand le randonneur ne peut plus appeler : la <strong>détection de chute</strong> déclenche une alerte, puis l'appel part seul au bout d'un compte à rebours.</p>
+        <div class="block">
+          <h4>Ma contribution</h4>
+          <ul>
+            <li>Interface de la page <strong>Réglages</strong>.</li>
+            <li><strong>Localisation GPS</strong> : récupération et affichage des coordonnées.</li>
+            <li><strong>Numéro d'urgence</strong> modifiable, de bout en bout.</li>
+            <li><code>afficherAlerte()</code>, <code>modifTimer()</code>, <code>envoyerInfos()</code> : alerte de chute, délai avant appel, envoi des informations aux secours.</li>
+            <li>Intégration du code de l'équipe, layouts XML, débogage.</li>
+            <li>Diagrammes <strong>UML</strong> (classes, séquence), cahier des recettes, plan de tests, manuel d'installation.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>Difficulté et limite</h4>
+          <p>Pour éviter qu'un téléphone tombé de la poche appelle les secours, chaque chute ouvre une confirmation avec compte à rebours réglable. La détection fonctionne dans toute l'application, mais pas quand elle est fermée : il faudrait un service Android en arrière-plan.</p>
+        </div>
+      </div>
+      <div>
+        <div class="shots" tabindex="0" aria-label="Captures d'EyeTrek">
+          <figure class="shot"><img src="media/eyetrek_module.jpg" alt="Accueil du module d'urgence" loading="lazy"><figcaption>Module d'urgence</figcaption></figure>
+          <figure class="shot"><img src="media/eyetrek_alerte.jpg" alt="Alerte de chute avec compte à rebours" loading="lazy"><figcaption>Alerte de chute</figcaption></figure>
+          <figure class="shot"><img src="media/eyetrek_reglages.jpg" alt="Page Réglages" loading="lazy"><figcaption>Réglages</figcaption></figure>
+          <figure class="shot"><img src="media/eyetrek_sante.jpg" alt="Fiche de santé" loading="lazy"><figcaption>Fiche de santé</figcaption></figure>
+        </div>
+        <div class="block">
+          <h4>Ce que j'en retiens</h4>
+          <ul>
+            <li>Développer une app Android en Java, de l'UML aux tests sur téléphone.</li>
+            <li>Exploiter capteurs, GPS, appels et SMS, et gérer les permissions.</li>
+            <li>Faire évoluer un code écrit par d'autres équipes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="project" id="pickomino" aria-labelledby="pk-titre">
+    <div class="project-head">
+      <p class="mono">Projet L2M2 · Université Paris Cité · 12 semaines · cycle en V</p>
+      <h3 id="pk-titre">Pickomino · IA Monte-Carlo</h3>
+      <ul class="tags"><li>Python</li><li>Pygame</li><li>Monte-Carlo</li><li>Pandas</li><li>Pickle</li><li>SVN</li></ul>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="lead">En équipe de 4, nous avons programmé le jeu de dés Pickomino en Python, avec toutes ses règles et ses maldonnes, une interface <strong>Pygame</strong>, la sauvegarde des parties et <strong>quatre joueurs artificiels</strong> de niveaux croissants.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>IA</th><th>Comment elle choisit</th></tr></thead>
+            <tbody>
+              <tr><td>Aléatoire</td><td>Une valeur au hasard, arrêt dès qu'une tuile est prenable.</td></tr>
+              <tr><td>MC0</td><td>Simule N fins de tour au hasard pour chaque choix et garde la meilleure espérance.</td></tr>
+              <tr><td>MCZ</td><td>Explore l'arbre des lancers, compte 0 pour une maldonne et remonte la moyenne de chaque branche.</td></tr>
+              <tr><td>MC1</td><td>Comme MC0, mais ses simulations sont jouées par MC0 : elle s'appuie sur un joueur déjà cohérent.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="block">
+          <h4>Difficulté et solution</h4>
+          <p>Le jeu tournait d'abord en console. Le brancher sur Pygame a échoué, car une interface graphique fonctionne en boucle d'événements. Nous avons restructuré le code pour séparer l'état du jeu de son affichage, ce qui a aussi rendu possibles la sauvegarde et le chargement des parties.</p>
+        </div>
+      </div>
+      <div>
+        <figure class="wide">
+          <img src="media/pickomino_jeu.jpg" alt="Partie de Pickomino en cours dans l'interface Pygame" loading="lazy">
+          <figcaption class="mono">Partie en cours dans l'interface Pygame : joueurs, tuiles 21 à 36, lancer de dés et score.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="media/pickomino_tournoi.jpg" alt="Score cumulé des IA Monte-Carlo lors du tournoi : MC1 devant MC0" loading="lazy">
+          <figcaption class="mono">Tournoi entre IA avec rotation de l'ordre de jeu : MC1 obtient le meilleur score cumulé.</figcaption>
+        </figure>
+        <div class="block">
+          <h4>Ce que j'en retiens</h4>
+          <ul>
+            <li>Concevoir une IA par simulation et comparer des stratégies par l'expérience.</li>
+            <li>Régler le nombre de simulations, entre qualité de décision et temps de calcul.</li>
+            <li>Automatiser des campagnes de tests avec Pandas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+
+
+  <section class="contact" id="contact" aria-labelledby="contact-titre">
+    <p class="label">Contact</p>
+    <h2 id="contact-titre">Parlons de votre stage</h2>
+    <p>Je cherche un stage de fin d'études de 6 mois en développement, à partir du 8 février 2027, en Île-de-France.</p>
+    <div class="mail">
+      <code id="email">janishamitouche3@gmail.com</code>
+      <button class="btn" id="copy-email" type="button">Copier l'adresse</button>
+    </div>
+  </section>
+
+  <footer>© 2026 Janis Hamitouche</footer>
+</div>
+
+<script>
+document.getElementById("copy-email").addEventListener("click", function () {
+  var btn = this, text = document.getElementById("email").textContent;
+  function done(ok) { btn.textContent = ok ? "Adresse copiée" : "Sélectionnez l'adresse"; setTimeout(function () { btn.textContent = "Copier l'adresse"; }, 2000); }
+  try {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { selectIt(); done(false); });
+  } catch (e) { selectIt(); done(false); }
+  function selectIt() { var r = document.createRange(); r.selectNodeContents(document.getElementById("email")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+</script>
+
+</body>
+</html>
