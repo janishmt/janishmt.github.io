@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Janis Hamitouche · Réseau &amp; Cybersécurité</title>
+<meta name="description" content="Portfolio réseau et cybersécurité de Janis Hamitouche, étudiant en Master 2 Réseaux et Systèmes Autonomes : outil d'audit de sécurité Cisco NetAudit, infrastructure multisite CCNA, latence 5G.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+img{max-width:100%}
+:root {
+  --bg: #F4F6F8;
+  --surface: #FFFFFF;
+  --ink: #131820;
+  --muted: #5A6472;
+  --line: #D8DEE6;
+  --accent: #1F5FBF;
+  --accent-soft: #E1EAF8;
+  --crit: #C0392B;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1217; --surface: #161C23; --ink: #E7ECF2; --muted: #98A3B1;
+    --line: #26303B; --accent: #6FA3F2; --accent-soft: #16263D; --crit: #F07167; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1217; --surface: #161C23; --ink: #E7ECF2; --muted: #98A3B1;
+  --line: #26303B; --accent: #6FA3F2; --accent-soft: #16263D; --crit: #F07167; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 1rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 3rem 4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4.5rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+code { font-family: var(--mono); font-size: 0.86em; }
+.mono { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); }
+.label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+.hero img { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+.hero .role { font-family: var(--display); font-weight: 500; font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: var(--muted); margin-top: 0.4rem; }
+.intro { grid-column: 1 / -1; max-width: 64ch; font-size: 1.08rem; display: grid; gap: 1rem; }
+.status { display: inline-flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; padding: 0.7rem 1rem; background: var(--accent-soft); border-radius: 10px; color: var(--ink); font-size: 0.95rem; }
+.status strong { color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.95rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.92rem; font-family: var(--body); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+/* Sommaire */
+.section-head { display: grid; gap: 0.5rem; margin-bottom: 1.6rem; }
+.section-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.toc a { position: relative; display: grid; gap: 0.35rem; padding: 0 0 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--ink); align-content: start; }
+.toc a:hover { border-color: var(--accent); }
+.toc a.pro { border: 2px solid var(--accent); }
+.toc .thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; display: block; border-bottom: 1px solid var(--line); margin-bottom: 0.6rem; background: var(--surface); }
+.toc em { position: absolute; top: 0.6rem; left: 0.6rem; font-style: normal; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--accent); color: var(--bg); padding: 0.2rem 0.5rem; border-radius: 4px; }
+.toc b, .toc span, .toc i { padding-inline: 1.1rem; }
+.toc b { font-family: var(--display); font-size: 1.15rem; font-weight: 700; }
+.toc span { color: var(--muted); font-size: 0.9rem; }
+.toc i { font-style: normal; font-weight: 600; font-size: 0.88rem; color: var(--accent); }
+.toc .g5 { display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 3.4rem; color: var(--accent); background: var(--accent-soft); padding: 0 !important; }
+
+/* Projet */
+.project { display: grid; gap: 1.6rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.project-head { display: grid; gap: 0.55rem; }
+.project-head h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.01em; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0; }
+.tags li { list-style: none; font-family: var(--mono); font-size: 0.74rem; padding: 0.2rem 0.55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); }
+.cols { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem; }
+.cols > div { min-width: 0; display: grid; gap: 1.4rem; align-content: start; }
+.block { display: grid; gap: 0.5rem; }
+.block h4 { margin: 0; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.block ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.block p { max-width: 64ch; }
+.lead { font-size: 1.05rem; max-width: 64ch; }
+.wide { margin: 0; display: grid; gap: 0.4rem; }
+.wide img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #FFFFFF; display: block; }
+.wide figcaption { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+.steps { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; counter-reset: st; }
+.steps li { counter-increment: st; font-size: 0.85rem; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.steps li::before { content: counter(st) ". "; font-family: var(--mono); color: var(--accent); }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+
+/* Chiffres */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; }
+.kpi { padding: 0.8rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); display: grid; gap: 0.1rem; }
+.kpi b { font-family: var(--display); font-size: 1.6rem; color: var(--accent); line-height: 1.1; }
+.kpi span { font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+
+/* Tableaux */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td:first-child { font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+.sev { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+.sev.c { color: var(--crit); }
+
+/* Topologie */
+.topo { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 0.8rem; overflow-x: auto; }
+.topo svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.topo .n rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+.topo .n.r rect { fill: var(--accent-soft); stroke: var(--accent); }
+.topo .n text { fill: var(--ink); font: 600 12px var(--body); text-anchor: middle; dominant-baseline: middle; }
+.topo .site { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.topo .sl { fill: var(--muted); font: 600 11px var(--mono); letter-spacing: 0.06em; }
+.topo .ln { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+.topo .ln.wan { stroke: var(--accent); stroke-width: 2; }
+.topo .ln.bk { stroke-dasharray: 6 4; }
+.topo .lt { fill: var(--muted); font: 10px var(--mono); }
+
+/* Compétences */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.skill { padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); display: grid; gap: 0.5rem; align-content: start; }
+.skill h3 { font-size: 1.05rem; }
+.skill .what { font-size: 0.93rem; }
+.skill .proof { font-size: 0.85rem; color: var(--muted); }
+.skill .proof span { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-right: 0.3rem; }
+.skill .tech { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.5rem; }
+
+/* Parcours */
+.path { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.card { padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); display: grid; gap: 0.45rem; align-content: start; }
+.card h3 { font-size: 1.1rem; }
+.card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.94rem; }
+
+/* Contact */
+.contact { display: grid; gap: 1rem; max-width: 64ch; }
+.mail { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.mail code { max-width: 100%; overflow-wrap: anywhere; font-size: 0.95rem; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); user-select: all; }
+footer { color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 820px) {
+  .cols, .toc, .skills, .path, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols { gap: 1.6rem; }
+}
+@media (max-width: 520px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .hero img { width: 96px; height: 96px; }
+  .wrap { gap: 3.5rem; padding-block: 2rem 3rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <img src="media/janis.jpg" alt="Photo de Janis Hamitouche">
+    <div>
+      <p class="label">Portfolio réseau &amp; cybersécurité</p>
+      <h1>Janis Hamitouche</h1>
+      <p class="role">Réseaux · Cybersécurité · Master Réseaux et Systèmes Autonomes</p>
+    </div>
+    <div class="intro">
+      <p>Je suis étudiant en Master 2 Informatique <strong>Réseaux et Systèmes Autonomes</strong> à l'Université Paris Cité et je prépare le <strong>CCNA</strong> (examen en décembre 2026). J'ai conçu une <strong>infrastructure réseau d'entreprise multisite</strong> et développé <strong>NetAudit</strong>, un outil Python qui audite la sécurité des configurations Cisco.</p>
+      <p class="status"><strong>Recherche un stage de fin d'études</strong> 6 mois · dès le 8 février 2027 · Île-de-France</p>
+      <div class="links">
+        <a class="btn primary" href="#netaudit">Voir NetAudit</a>
+        <a class="btn" href="#contact">Me contacter</a>
+        <a class="btn" href="https://janishmt.github.io/">Portfolio développeur →</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="projets" aria-labelledby="projets-titre">
+    <div class="section-head">
+      <p class="label">Projets</p>
+      <h2 id="projets-titre">Concevoir, sécuriser, auditer</h2>
+      <p class="mono">Cliquez sur un projet pour l'ouvrir.</p>
+    </div>
+    <nav class="toc" aria-label="Projets">
+      <a href="#netaudit" class="pro"><em>Projet phare</em><img class="thumb" src="media/agence_top.jpg" alt="" loading="lazy"><b>NetAudit</b><span>Audit automatisé de la sécurité de configurations Cisco, en Python</span><i>Voir le projet →</i></a>
+      <a href="#lab"><img class="thumb" src="media/lab_net.jpg" alt="" loading="lazy"><b>Infrastructure multisite</b><span>Siège, 2 agences, datacenter et accès Internet sous Cisco IOS</span><i>Voir le projet →</i></a>
+      <a href="#ter"><span class="thumb g5" aria-hidden="true">5G</span><b>Latence 5G et IA</b><span>TER : prédire la latence URLLC avec Random Forest, XGBoost et un réseau de neurones</span><i>Voir le projet →</i></a>
+    </nav>
+  </section>
+
+  <section aria-labelledby="comp-titre">
+    <div class="section-head">
+      <p class="label">Compétences</p>
+      <h2 id="comp-titre">Ce que je sais faire</h2>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <h3>Concevoir une architecture réseau</h3>
+        <p class="what">Architecture multisite, plan d'adressage IPv4/IPv6, segmentation par VLAN, routage inter-VLAN sur commutateurs de niveau 3.</p>
+        <p class="proof"><span>Projet</span> Infrastructure multisite</p>
+        <p class="tech">VLAN, 802.1Q, SVI, IPv4/IPv6</p>
+      </div>
+      <div class="skill">
+        <h3>Routage et commutation</h3>
+        <p class="what">OSPF en area 0, routes statiques et route par défaut, EtherChannel LACP, Rapid PVST+, NAT statique, dynamique et PAT.</p>
+        <p class="proof"><span>Projet</span> Infrastructure multisite</p>
+        <p class="tech">Cisco IOS, OSPF, STP, NAT/PAT</p>
+      </div>
+      <div class="skill">
+        <h3>Sécuriser un réseau</h3>
+        <p class="what">ACL standard et étendues, port security, DHCP Snooping, Dynamic ARP Inspection, BPDU Guard, administration en SSH uniquement.</p>
+        <p class="proof"><span>Projets</span> Infrastructure multisite, NetAudit</p>
+        <p class="tech">ACL, DHCP Snooping, DAI, SSH</p>
+      </div>
+      <div class="skill">
+        <h3>Auditer la conformité</h3>
+        <p class="what">Vérifier qu'un parc d'équipements respecte une politique de sécurité, classer les failles par gravité et proposer la correction.</p>
+        <p class="proof"><span>Projet</span> NetAudit</p>
+        <p class="tech">Durcissement Cisco, score de conformité</p>
+      </div>
+      <div class="skill">
+        <h3>Automatiser avec Python</h3>
+        <p class="what">Analyse de configurations par expressions régulières, calculs d'adressage, interface en ligne de commande, tests unitaires, intégration CI/CD.</p>
+        <p class="proof"><span>Projets</span> NetAudit, TER 5G</p>
+        <p class="tech">Python, ipaddress, unittest</p>
+      </div>
+      <div class="skill">
+        <h3>Diagnostiquer et dépanner</h3>
+        <p class="what">Résoudre des incidents VLAN, STP, EtherChannel, OSPF, ACL, DHCP et NAT ; analyser les tables de routage et l'état des protocoles.</p>
+        <p class="proof"><span>Projet</span> Infrastructure multisite</p>
+        <p class="tech">show, ping, traceroute</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NetAudit -->
+  <article class="project" id="netaudit" aria-labelledby="na-titre">
+    <div class="project-head">
+      <p class="mono">Projet personnel · 2026 · Python</p>
+      <h3 id="na-titre">NetAudit · audit de sécurité de configurations Cisco</h3>
+      <p class="status"><strong>Projet phare</strong> Outil qui vérifie automatiquement la sécurité d'un parc de routeurs et de switches</p>
+      <ul class="tags"><li>Python</li><li>Cisco IOS</li><li>Durcissement</li><li>Sécurité L2</li><li>Adressage IP</li><li>Tests unitaires</li><li>CI/CD</li></ul>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>19</b><span>règles de sécurité Cisco</span></div>
+      <div class="kpi"><b>3</b><span>contrôles d'adressage sur tout le réseau</span></div>
+      <div class="kpi"><b>13</b><span>équipements audités sur le lab multisite</span></div>
+      <div class="kpi"><b>10/10</b><span>tests unitaires réussis</span></div>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="lead">En entreprise, des centaines d'équipements doivent respecter la même politique de sécurité. Relire chaque <code>running-config</code> à la main est long et on oublie des points. <strong>NetAudit</strong> lit les configurations exportées, vérifie les bonnes pratiques Cisco et compare les équipements entre eux. Il donne un <strong>score de conformité</strong>, les failles classées par gravité, la <strong>commande de correction</strong> pour chacune et un <strong>rapport HTML</strong>.</p>
+        <div class="block">
+          <h4>Ce qui est vérifié</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Domaine</th><th>Exemples de contrôles</th></tr></thead>
+              <tbody>
+                <tr><td>Administration</td><td>SSH v2 seulement (<span class="sev c">Telnet = critique</span>), ACL sur les lignes VTY, <code>enable secret</code>, chiffrement des mots de passe, délai d'inactivité, bannière légale</td></tr>
+                <tr><td>Niveau 2</td><td>Port security, BPDU Guard, VLAN natif différent de 1, VLAN autorisés sur les trunks, ports inutilisés éteints, DHCP Snooping et DAI, DTP désactivé</td></tr>
+                <tr><td>Traçabilité</td><td>Serveur Syslog, synchronisation NTP</td></tr>
+                <tr><td>Routage</td><td>Router-ID OSPF fixé, <code>passive-interface</code> sur les réseaux utilisateurs</td></tr>
+                <tr><td>Adressage</td><td>IP dupliquées entre équipements, liens /30 sans voisin, masques incohérents</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="block">
+          <h4>Comment il est construit</h4>
+          <ul>
+            <li><strong>Parser</strong> : reconstruit l'arbre de la configuration IOS (blocs, interfaces, <code>interface range</code>, adresses, modes de port).</li>
+            <li><strong>Règles</strong> : une fonction par contrôle, enregistrée par un décorateur. Ajouter une règle revient à écrire une fonction.</li>
+            <li><strong>Topologie</strong> : inventaire de toutes les IP, déduction des liens point à point, détection des doublons.</li>
+            <li><strong>Rapport</strong> : score pondéré par gravité, sortie console et rapport HTML.</li>
+            <li>Option <code>--fail-on-critical</code> : renvoie une erreur s'il reste une faille critique, pour bloquer un déploiement dans une chaîne CI/CD.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>Résultats</h4>
+          <ul>
+            <li><strong>Agence mal configurée</strong> : 0/100, 34 constats dont 3 critiques (Telnet ouvert, une même IP sur le routeur et le switch).</li>
+            <li><strong>Mon lab multisite</strong> : 95/100. L'outil trouve encore des points à corriger, comme les ports serveurs du datacenter sans port security.</li>
+          </ul>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="demo/rapport_agence.html" target="_blank" rel="noopener">Ouvrir un rapport d'audit</a>
+          <a class="btn" href="demo/rapport_lab.html" target="_blank" rel="noopener">Rapport du lab</a>
+          <a class="btn" href="media/NetAudit_Janis_Hamitouche.pdf" target="_blank" rel="noopener">Présentation PDF</a>
+        </div>
+      </div>
+      <div>
+        <figure class="wide">
+          <img src="media/term_audit.jpg" alt="Audit d'une agence dans le terminal : constats critiques et commandes de correction" loading="lazy">
+          <figcaption>Audit dans le terminal : chaque faille est suivie de sa correction.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="media/agence_top.jpg" alt="Rapport HTML : score 0/100, 3 failles critiques" loading="lazy">
+          <figcaption>Rapport HTML de l'agence : 0/100, 3 critiques, 12 élevés.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="wide">
+        <img src="media/code_rules.jpg" alt="Code Python : décorateur @rule et règle ADM-01" loading="lazy">
+        <figcaption>rules.py : le décorateur @rule et la règle « Telnet interdit ».</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="media/term_tests.jpg" alt="Dix tests unitaires réussis" loading="lazy">
+        <figcaption>10 tests unitaires : une configuration sûre ne doit produire aucun constat.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- Lab -->
+  <article class="project" id="lab" aria-labelledby="lab-titre">
+    <div class="project-head">
+      <p class="mono">Projet personnel · préparation CCNA · 2026 · Cisco Packet Tracer</p>
+      <h3 id="lab-titre">Infrastructure réseau d'entreprise multisite</h3>
+      <ul class="tags"><li>Cisco IOS</li><li>VLAN · 802.1Q</li><li>EtherChannel</li><li>Rapid PVST+</li><li>OSPF</li><li>NAT/PAT</li><li>ACL</li><li>DHCP Snooping · DAI</li><li>IPv6</li></ul>
+    </div>
+    <div class="topo">
+      <svg viewBox="0 0 960 560" role="img" aria-labelledby="topo-t">
+        <title id="topo-t">Topologie : siège de Paris, agences de Lyon et Marseille, datacenter et FAI reliés au routeur R-PARIS</title>
+        <!-- sites -->
+        <rect class="site" x="30" y="170" width="330" height="220" rx="12"/><text class="sl" x="46" y="192">SIÈGE PARIS · 10.10.0.0/16</text>
+        <rect class="site" x="610" y="120" width="330" height="120" rx="12"/><text class="sl" x="626" y="142">AGENCE LYON · 10.20.0.0/16</text>
+        <rect class="site" x="610" y="270" width="330" height="120" rx="12"/><text class="sl" x="626" y="292">AGENCE MARSEILLE · 10.30.0.0/16</text>
+        <rect class="site" x="300" y="400" width="360" height="150" rx="12"/><text class="sl" x="316" y="422">DATACENTER · 10.50.0.0/16</text>
+        <!-- liens -->
+        <path class="ln wan" d="M480 72 V196"/><text class="lt" x="488" y="140">203.0.113.0/30</text>
+        <path class="ln" d="M480 30 V38"/>
+        <path class="ln" d="M434 213 H246"/>
+        <path class="ln" d="M180 230 L120 318 M190 230 L130 318"/><text class="lt" x="58" y="282">Po1</text>
+        <path class="ln" d="M210 230 L270 318 M220 230 L280 318"/><text class="lt" x="282" y="282">Po2</text>
+        <path class="ln bk" d="M154 335 H246"/><text class="lt" x="160" y="362">lien bloqué par STP</text>
+        <path class="ln wan" d="M526 205 L650 178"/><text class="lt" x="540" y="172">série s0/0/0</text>
+        <path class="ln wan" d="M526 222 L650 330"/><text class="lt" x="496" y="290">série s0/0/1</text>
+        <path class="ln" d="M738 178 H758 M846 178 H858"/>
+        <path class="ln" d="M738 330 H758 M846 330 H858"/>
+        <path class="ln wan" d="M480 230 V442"/><text class="lt" x="488" y="330">10.255.0.8/30</text>
+        <path class="ln wan bk" d="M646 186 C585 215 590 430 526 459"/><text class="lt" x="592" y="420">secours</text>
+        <!-- noeuds -->
+        <g class="n"><rect x="430" y="6" width="100" height="28" rx="14"/><text x="480" y="20">Internet</text></g>
+        <g class="n r"><rect x="434" y="38" width="92" height="34" rx="6"/><text x="480" y="55">ISP</text></g>
+        <g class="n r"><rect x="434" y="196" width="92" height="34" rx="6"/><text x="480" y="213">R-PARIS</text></g>
+        <g class="n"><rect x="154" y="196" width="92" height="34" rx="6"/><text x="200" y="213">MLS-PARIS</text></g>
+        <g class="n"><rect x="62" y="318" width="92" height="34" rx="6"/><text x="108" y="335">SW-P1</text></g>
+        <g class="n"><rect x="246" y="318" width="92" height="34" rx="6"/><text x="292" y="335">SW-P2</text></g>
+        <g class="n r"><rect x="646" y="161" width="92" height="34" rx="6"/><text x="692" y="178">R-LYON</text></g>
+        <g class="n"><rect x="758" y="161" width="88" height="34" rx="6"/><text x="802" y="178">SW-L1</text></g>
+        <g class="n"><rect x="858" y="161" width="70" height="34" rx="6"/><text x="893" y="178">SW-L2</text></g>
+        <g class="n r"><rect x="646" y="313" width="92" height="34" rx="6"/><text x="692" y="330">R-MARS</text></g>
+        <g class="n"><rect x="758" y="313" width="88" height="34" rx="6"/><text x="802" y="330">SW-M1</text></g>
+        <g class="n"><rect x="858" y="313" width="70" height="34" rx="6"/><text x="893" y="330">SW-M2</text></g>
+        <g class="n r"><rect x="434" y="442" width="92" height="34" rx="6"/><text x="480" y="459">R-DC</text></g>
+        <path class="ln" d="M434 459 H404"/>
+        <g class="n"><rect x="312" y="442" width="92" height="34" rx="6"/><text x="358" y="459">MLS-DC</text></g>
+        <path class="ln" d="M358 476 V500"/>
+        <g class="n"><rect x="312" y="500" width="300" height="34" rx="6"/><text x="462" y="517">Serveurs DHCP/DNS · Web · Syslog</text></g>
+      </svg>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="lead">Une infrastructure complète d'entreprise : un siège à Paris, deux agences reliées par des liens série, un datacenter avec les serveurs et une sortie Internet par un fournisseur d'accès. Le tout avec 5 routeurs et 9 switches sous Cisco IOS.</p>
+        <div class="block">
+          <h4>Ce que j'ai réalisé</h4>
+          <ul>
+            <li>Conception et déploiement d'une <strong>architecture réseau d'entreprise multisite</strong> (siège social, agences distantes, datacenter et accès Internet)</li>
+            <li>Élaboration d'un <strong>plan d'adressage IPv4/IPv6</strong> et segmentation du réseau par <strong>VLAN</strong></li>
+            <li>Configuration du <strong>switching</strong> : VLAN, trunks 802.1Q, <strong>EtherChannel (LACP)</strong>, Spanning Tree Protocol (<strong>Rapid PVST+</strong>), PortFast et BPDU Guard</li>
+            <li>Mise en œuvre du <strong>routage inter-VLAN</strong> sur commutateurs Layer 3 (SVI)</li>
+            <li>Configuration du <strong>routage dynamique OSPF</strong> (Area 0), des routes statiques et de la route par défaut</li>
+            <li>Déploiement des <strong>services réseau</strong> : DHCP, DHCP Relay, DNS, NTP, Syslog et administration distante <strong>SSH</strong></li>
+            <li>Configuration du <strong>NAT statique, dynamique et PAT</strong> pour la connectivité Internet</li>
+            <li>Mise en place de <strong>politiques de sécurité réseau</strong> : <strong>ACL</strong> standard et étendues, Port Security, <strong>DHCP Snooping</strong> et <strong>Dynamic ARP Inspection</strong></li>
+            <li>Configuration du <strong>routage IPv6</strong> et validation de la connectivité entre les différents sites</li>
+            <li>Réalisation de <strong>scénarios de dépannage</strong> : diagnostic et résolution d'incidents liés au VLAN, STP, EtherChannel, OSPF, ACL, DHCP et NAT</li>
+            <li>Vérification de la connectivité, analyse des tables de routage et contrôle du fonctionnement des protocoles réseau</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4>Plan d'adressage</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Site</th><th>Réseau</th><th>Contenu</th></tr></thead>
+              <tbody>
+                <tr><td>Paris</td><td><code>10.10.0.0/16</code></td><td>VLAN ADMIN, RH, IT, COMMERCIAL, SERVEURS, VOIP, GUEST, MANAGEMENT ; VLAN 999 natif et parking</td></tr>
+                <tr><td>Lyon</td><td><code>10.20.0.0/16</code></td><td>ADMIN, RH, IT, GUEST</td></tr>
+                <tr><td>Marseille</td><td><code>10.30.0.0/16</code></td><td>ADMIN, RH, IT, GUEST</td></tr>
+                <tr><td>Datacenter</td><td><code>10.50.0.0/16</code></td><td>DHCP/DNS, Web, Syslog</td></tr>
+                <tr><td>WAN</td><td><code>10.255.0.0/24</code></td><td>Liens point à point /30</td></tr>
+                <tr><td>IPv6</td><td><code>2001:db8::/32</code></td><td>Un /64 par VLAN</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure class="wide">
+          <img src="media/lab_net.jpg" alt="Liste des 13 équipements et des 7 liens point à point déduits par NetAudit" loading="lazy">
+          <figcaption>Les 13 équipements et les liens WAN, retrouvés par NetAudit à partir des configurations.</figcaption>
+        </figure>
+        <p class="mono">Configurations auditées par NetAudit : score 95/100.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- TER -->
+  <article class="project" id="ter" aria-labelledby="ter-titre">
+    <div class="project-head">
+      <p class="mono">TER · Master 1 RSA · Université Paris Cité · juin 2026 · équipe de 3</p>
+      <h3 id="ter-titre">Optimisation de la latence dans un réseau 5G par l'IA</h3>
+      <ul class="tags"><li>5G NR</li><li>URLLC</li><li>Network slicing</li><li>MEC</li><li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>Keras / TensorFlow</li></ul>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="lead">Les communications <strong>URLLC</strong> de la 5G (véhicules autonomes, télémédecine, industrie) exigent une latence de l'ordre de <strong>1 ms</strong> et une fiabilité de 99,999 %. Or la latence varie avec la charge, la qualité radio et l'allocation des ressources. Notre question : <strong>des modèles d'apprentissage supervisé peuvent-ils prédire la latence d'un réseau 5G à partir de ses indicateurs, et quelles variables la déterminent ?</strong></p>
+        <div class="block">
+          <h4>Analyse de la latence</h4>
+          <p>La latence de bout en bout se décompose en <code>T<sub>e2e</sub> = T<sub>tx</sub> + T<sub>proc</sub> + T<sub>queue</sub> + T<sub>retx</sub> + T<sub>prop</sub></code> : transmission radio, traitement, file d'attente, retransmissions HARQ et propagation. Les plus variables sont la file d'attente et les retransmissions.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Paramètre</th><th>Effet</th><th>Composante</th></tr></thead>
+              <tbody>
+                <tr><td>Demande ↑</td><td>latence ↑</td><td>file d'attente</td></tr>
+                <tr><td>Resource Blocks ↑</td><td>latence ↓</td><td>transmission, file d'attente</td></tr>
+                <tr><td>SINR ↑</td><td>latence ↓</td><td>retransmissions</td></tr>
+                <tr><td>Retransmissions ↑</td><td>latence ↑</td><td>retransmissions</td></tr>
+                <tr><td>Priorité URLLC</td><td>latence ↓</td><td>file d'attente</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Le <strong>Multi-access Edge Computing</strong> agit, lui, sur la propagation : traiter les requêtes en périphérie plutôt que dans un cloud distant fait gagner plusieurs millisecondes.</p>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4>Démarche</h4>
+          <ol class="steps">
+            <li>Collecte des données</li><li>Analyse exploratoire</li><li>Prétraitement</li><li>Entraînement</li><li>Validation croisée</li><li>Évaluation</li><li>Recommandations</li>
+          </ol>
+        </div>
+        <div class="block">
+          <h4>Pipeline de prédiction</h4>
+          <ul>
+            <li><strong>Données</strong> : jeu public IEEE DataPort « 5G Network Metrics for High-Traffic Event », avec la latence en ms comme cible et des variables comme l'allocation de Resource Blocks, la demande, le SINR, le RSRP, le taux de retransmission et le type de slice.</li>
+            <li><strong>Prétraitement</strong> : doublons, valeurs manquantes, encodage one-hot. Séparation train/test 80/20 <strong>avant</strong> toute transformation, et normalisation ajustée sur le train seul, pour éviter la fuite de données.</li>
+            <li><strong>4 modèles</strong> : régression linéaire (référence), Random Forest, XGBoost et réseau de neurones (128-64-32, dropout, Adam, early stopping).</li>
+            <li><strong>Réglage</strong> : GridSearchCV en validation croisée à 5 plis ; métriques MAE, MSE, RMSE et R².</li>
+            <li><strong>Reproductibilité</strong> : code modulaire en 5 scripts, configuration centralisée, graine fixe.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>Suite du projet</h4>
+          <p>Comparer les modèles et analyser l'importance des variables, pour anticiper l'allocation des ressources des slices URLLC. Pistes : simulation NS-3 / 5G-LENA, allocation par apprentissage par renforcement, déploiement en edge.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Parcours -->
+  <section aria-labelledby="parcours-titre">
+    <div class="section-head">
+      <p class="label">Parcours</p>
+      <h2 id="parcours-titre">Formation, certification, expérience</h2>
+    </div>
+    <div class="path">
+      <div class="card">
+        <p class="mono">Certification · examen en décembre 2026</p>
+        <h3>Cisco CCNA (200-301)</h3>
+        <ul>
+          <li>Labs sur Cisco Packet Tracer, dont l'infrastructure multisite.</li>
+          <li>Examens blancs Boson ExSim-Max.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="mono">Université Paris Cité · 2025 – 2027</p>
+        <h3>Master Informatique · Réseaux et Systèmes Autonomes</h3>
+        <ul>
+          <li>Licence Informatique Générale, Université Paris Cité, 2022 – 2025.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="mono">Stage · BEERUS TECH · mai – octobre 2024 · 6 mois</p>
+        <h3>Développeur full stack · Maires &amp; Citoyens</h3>
+        <ul>
+          <li>Application mobile en production, vendue aux mairies.</li>
+          <li>Développement orienté sécurité : <strong>authentification</strong> et <strong>gestion des rôles et des droits d'accès</strong>.</li>
+          <li>Java (back-end), Flutter (front-end), API REST, SQL, Git, Scrum.</li>
+        </ul>
+        <p><a href="https://janishmt.github.io/#maires-citoyens">Voir le projet dans le portfolio développeur →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-titre">
+    <p class="label">Contact</p>
+    <h2 id="contact-titre">Parlons de votre stage</h2>
+    <p>Je cherche un stage de fin d'études de 6 mois en réseau, télécom ou cybersécurité, à partir du 8 février 2027, en Île-de-France.</p>
+    <div class="mail">
+      <code id="email">janishamitouche3@gmail.com</code>
+      <button class="btn" id="copy-email" type="button">Copier l'adresse</button>
+    </div>
+  </section>
+
+  <footer>© 2026 Janis Hamitouche</footer>
+</div>
+
+<script>
+document.getElementById("copy-email").addEventListener("click", function () {
+  var btn = this, text = document.getElementById("email").textContent;
+  function done(ok) { btn.textContent = ok ? "Adresse copiée" : "Sélectionnez l'adresse"; setTimeout(function () { btn.textContent = "Copier l'adresse"; }, 2000); }
+  function selectIt() { var r = document.createRange(); r.selectNodeContents(document.getElementById("email")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  try {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { selectIt(); done(false); });
+  } catch (e) { selectIt(); done(false); }
+});
+</script>
+
+</body>
+</html>
