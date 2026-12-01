@@ -66,7 +66,7 @@ p { margin: 0; }
 /* Sommaire des projets */
 .section-head { display: grid; gap: 0.5rem; margin-bottom: 1.6rem; }
 .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
-.toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .toc a { display: grid; gap: 0.35rem; padding: 0 0 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--ink); }
 .toc a:hover { border-color: var(--accent); }
 .toc img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--line); margin-bottom: 0.6rem; }
@@ -161,13 +161,14 @@ footer { color: var(--muted); font-size: 0.85rem; }
   <section id="projets" aria-labelledby="projets-titre">
     <div class="section-head">
       <p class="label">Projets</p>
-      <h2 id="projets-titre">Trois projets, trois façons de développer</h2>
+      <h2 id="projets-titre">Quatre projets, quatre façons de développer</h2>
       <p class="mono">Cliquez sur un projet pour l'ouvrir.</p>
     </div>
     <nav class="toc" aria-label="Projets">
       <a href="#maires-citoyens" class="pro"><em>Projet phare</em><img src="media/maires_accueil.webp" alt="" loading="lazy" style="object-position: center 20%"><b>Maires &amp; Citoyens</b><span>Application mobile vendue aux mairies, en production · stage de 6 mois chez BEERUS TECH</span><i>Voir le projet →</i></a>
       <a href="#eyetrek"><img src="media/eyetrek_module.jpg" alt="" loading="lazy" style="object-position: center 55%"><b>EyeTrek</b><span>Module d'urgence Android avec détection de chute</span><i>Voir le projet →</i></a>
       <a href="#pickomino"><img src="media/pickomino_jeu.jpg" alt="" loading="lazy" style="object-position: top left"><b>Pickomino</b><span>Jeu de dés et IA Monte-Carlo en Python</span><i>Voir le projet →</i></a>
+      <a href="#microservices"><img src="media/k8s_cluster.png" alt="" loading="lazy" style="object-position: top left"><b>Microservices &amp; Kubernetes</b><span>API REST Node.js, PostgreSQL, Docker, déploiement Kubernetes</span><i>Voir le projet →</i></a>
     </nav>
   </section>
 
@@ -212,6 +213,12 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <p class="what">Flutter et Dart appris en deux semaines, documentation technique en anglais, puis développement en autonomie complète en télétravail.</p>
         <p class="proof"><span>Projet</span> Maires &amp; Citoyens</p>
         <p class="tech">Udemy, documentation Flutter</p>
+      </div>
+      <div class="skill">
+        <h3>Conteneuriser et déployer</h3>
+        <p class="what">Services REST indépendants, une base par service, images Docker, déploiement sur Kubernetes avec réplicas, sondes de santé, Ingress et RBAC.</p>
+        <p class="proof"><span>Projet</span> Microservices &amp; Kubernetes</p>
+        <p class="tech">Node.js, PostgreSQL, Docker, Kubernetes</p>
       </div>
     </div>
   </section>
@@ -353,6 +360,54 @@ footer { color: var(--muted); font-size: 0.85rem; }
   </article>
 
 
+
+  <article class="project" id="microservices" aria-labelledby="ms-titre">
+    <div class="project-head">
+      <p class="mono">Projet de Master · Programmation distribuée · Université Paris Cité · 2026</p>
+      <h3 id="ms-titre">Microservices e-commerce sur Kubernetes</h3>
+      <ul class="tags"><li>Node.js</li><li>Express</li><li>API REST</li><li>PostgreSQL</li><li>Docker</li><li>Kubernetes</li><li>Ingress Nginx</li><li>RBAC</li><li>GitHub</li></ul>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="lead">Une application e-commerce découpée en <strong>microservices</strong> : deux services indépendants qui communiquent en <strong>REST</strong>, chacun avec sa propre base <strong>PostgreSQL</strong>, conteneurisés avec <strong>Docker</strong> et orchestrés par <strong>Kubernetes</strong>.</p>
+        <div class="block">
+          <h4>Ce que j'ai réalisé</h4>
+          <ul>
+            <li><strong>product-service</strong> (CRUD des produits) et <strong>order-service</strong> (commandes), en Node.js / Express. Avant de créer une commande, l'order-service vérifie auprès du product-service que le produit existe.</li>
+            <li>Une base PostgreSQL par service, pour isoler les données, avec un volume persistant.</li>
+            <li>Images Docker publiées sur Docker Hub, et Docker Compose avec contrôles de santé pour lancer le projet en local.</li>
+            <li>Déploiement sur Kubernetes (Minikube) : Deployments à 2 réplicas avec sondes de disponibilité et de vie, Services, et un <strong>Ingress Nginx</strong> qui sert de passerelle d'API (<code>/products</code>, <code>/orders</code>).</li>
+            <li>Sécurisation du cluster par <strong>RBAC</strong> : chaque service n'a que les droits de lecture dont il a besoin.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>Difficulté et solution</h4>
+          <p>Une fois l'Ingress en place, les requêtes vers <code>/products</code> et <code>/orders</code> n'arrivaient pas correctement à leurs services, à cause de la réécriture des chemins. J'ai corrigé la règle de routage (chemins de type <em>Prefix</em>, sans réécriture) : chaque route atteint maintenant le bon service.</p>
+        </div>
+        <div class="links">
+          <a class="btn" href="https://github.com/janishmt/projet_progdistfinal" target="_blank" rel="noopener">Code source sur GitHub →</a>
+        </div>
+      </div>
+      <div>
+        <figure class="wide">
+          <img src="media/k8s_cluster.png" alt="Sorties kubectl : pods en cours d'exécution, services, ingress et rolebindings" loading="lazy">
+          <figcaption class="mono">Le cluster en fonctionnement : pods, services, Ingress et règles RBAC.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="media/k8s_api.png" alt="Réponses JSON des API produits et commandes" loading="lazy">
+          <figcaption class="mono">Les API REST des deux services, interrogées via l'Ingress.</figcaption>
+        </figure>
+        <div class="block">
+          <h4>Ce que j'en retiens</h4>
+          <ul>
+            <li>Concevoir une architecture microservices et faire communiquer des services par API REST.</li>
+            <li>Conteneuriser une application et la déployer sur Kubernetes.</li>
+            <li>Appliquer le moindre privilège avec RBAC.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
 
   <section class="contact" id="contact" aria-labelledby="contact-titre">
     <p class="label">Contact</p>
