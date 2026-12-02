@@ -183,7 +183,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
       <p class="role">Réseaux · Cybersécurité · Master Réseaux et Systèmes Autonomes</p>
     </div>
     <div class="intro">
-      <p>Je suis étudiant en Master 2 Informatique <strong>Réseaux et Systèmes Autonomes</strong> à l'Université Paris Cité et je prépare le <strong>CCNA</strong> (examen en décembre 2026). J'ai conçu une <strong>infrastructure réseau d'entreprise multisite</strong> et développé <strong>NetAudit</strong>, un outil Python qui audite la sécurité des configurations Cisco.</p>
+      <p>Je suis étudiant en Master 2 Informatique <strong>Réseaux et Systèmes Autonomes</strong> à l'Université Paris Cité et je prépare le <strong>CCNA</strong> (examen en décembre 2026). J'ai conçu une <strong>infrastructure réseau d'entreprise multisite</strong> et développé <strong>NetAudit</strong>, un outil Python qui audite la sécurité des configurations Cisco. Côté offensif, j'ai monté un <strong>labo d'exploitation de failles web</strong> (injection SQL, XSS, IDOR).</p>
       <p class="status"><strong>Recherche un stage de fin d'études</strong> 6 mois · dès le 8 février 2027 · Île-de-France</p>
       <div class="links">
         <a class="btn primary" href="#netaudit">Voir NetAudit</a>
@@ -201,6 +201,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
     </div>
     <nav class="toc" aria-label="Projets">
       <a href="#netaudit" class="pro"><em>Projet phare</em><img class="thumb" src="media/agence_top.jpg" alt="" loading="lazy"><b>NetAudit</b><span>Audit automatisé de la sécurité de configurations Cisco, en Python</span><i>Voir le projet →</i></a>
+      <a href="#pentest"><span class="thumb g5" aria-hidden="true">WEB</span><b>Labo de sécurité offensive</b><span>Failles web (injection SQL, XSS, IDOR), exploitation et correctifs en Python</span><i>Voir le projet →</i></a>
       <a href="#lab"><img class="thumb" src="media/lab_net.jpg" alt="" loading="lazy"><b>Infrastructure multisite</b><span>Siège, 2 agences, datacenter et accès Internet sous Cisco IOS</span><i>Voir le projet →</i></a>
       <a href="#ter"><span class="thumb g5" aria-hidden="true">5G</span><b>Latence 5G et IA</b><span>TER : prédire la latence URLLC avec Random Forest, XGBoost et un réseau de neurones</span><i>Voir le projet →</i></a>
       <a href="#iot"><img class="thumb" src="media/fogo_liste.png" alt="" loading="lazy" style="object-position: top"><b>Fogo</b><span>Surveillance d'appareils IoT en CoAP / UDP, Python et Flutter</span><i>Voir le projet →</i></a>
@@ -327,6 +328,79 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <img src="media/term_tests.jpg" alt="Dix tests unitaires réussis" loading="lazy">
         <figcaption>10 tests unitaires : une configuration sûre ne doit produire aucun constat.</figcaption>
       </figure>
+    </div>
+  </article>
+
+  <!-- Labo pentest web -->
+  <article class="project" id="pentest" aria-labelledby="pt-titre">
+    <div class="project-head">
+      <p class="mono">Projet personnel · 2026 · Python</p>
+      <h3 id="pt-titre">Labo de sécurité web offensive</h3>
+      <p class="status">Une application volontairement vulnérable, des scripts qui l'attaquent, puis la version corrigée — la démarche d'un test d'intrusion : trouver, prouver, corriger.</p>
+      <ul class="tags"><li>Python</li><li>OWASP Top 10</li><li>Injection SQL</li><li>XSS</li><li>IDOR</li><li>HTTP</li><li>Exploitation</li></ul>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>4</b><span>failles de l'OWASP Top 10</span></div>
+      <div class="kpi"><b>4</b><span>scripts d'exploitation en Python</span></div>
+      <div class="kpi"><b>2</b><span>serveurs : vulnérable et corrigé</span></div>
+      <div class="kpi"><b>0</b><span>dépendance (bibliothèque standard)</span></div>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="lead">Un faux site de banque monté exprès avec des failles classiques, qui tourne en local comme les labos de référence (DVWA, OWASP WebGoat). J'ai écrit l'<strong>exploit</strong> de chaque faille, mesuré son <strong>impact</strong>, puis la <strong>version corrigée</strong> du site. Les mêmes scripts réussissent contre le serveur vulnérable et échouent contre le serveur corrigé : la preuve que les correctifs tiennent.</p>
+        <div class="block">
+          <h4>Les failles, leur exploitation et leur correctif</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Faille (OWASP)</th><th>Exploitation</th><th>Correctif</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Injection SQL</strong> <span class="sev c">A03</span></td><td>Connexion en admin sans mot de passe avec <code>admin' --</code> ; extraction de la base par <code>UNION SELECT</code></td><td>Requête paramétrée</td></tr>
+                <tr><td><strong>IDOR</strong> <span class="sev c">A01</span></td><td>Lecture des IBAN de tous les clients en changeant l'<code>id</code> dans l'URL</td><td>Session obligatoire, accès limité à son propre profil</td></tr>
+                <tr><td><strong>XSS réfléchi</strong> <span class="sev c">A03</span></td><td>Script injecté via l'URL, exécuté chez la victime (vol de cookie)</td><td>Échappement de la sortie, cookie <code>HttpOnly</code>, CSP</td></tr>
+                <tr><td><strong>Mots de passe en clair</strong> <span class="sev c">A02</span></td><td>La fuite de la base donne directement les mots de passe</td><td>Empreinte salée (PBKDF2 / bcrypt / argon2)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="block">
+          <h4>Comment c'est construit</h4>
+          <ul>
+            <li><strong>serveur_vulnerable.py</strong> : le site avec les 4 failles, en écoute sur <code>127.0.0.1</code> uniquement.</li>
+            <li><strong>serveur_corrige.py</strong> : le même site corrigé, pour comparer.</li>
+            <li><strong>exploits/</strong> : un script par faille (injection, IDOR, XSS, extraction).</li>
+            <li>Un guide des failles et une fiche de préparation à l'entretien.</li>
+          </ul>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="media/labo_pentest_web.zip">Télécharger le code</a>
+        </div>
+      </div>
+      <div>
+        <figure class="wide">
+          <pre class="term" tabindex="0" aria-label="Sortie du script d'injection SQL">$ python3 exploits/01_injection_sql.py
+
+<s>[KO ]</s> Tentative honnête (mauvais mot de passe)
+     code HTTP : 401   connexion : refusée
+
+<b>[OK ]</b> Injection : <i>admin' --</i>
+     code HTTP : 200   connexion : <b>RÉUSSIE</b>
+     --&gt; rôle obtenu : <b>admin</b></pre>
+          <figcaption>Contournement de la connexion : on entre en admin sans mot de passe.</figcaption>
+        </figure>
+        <figure class="wide">
+          <pre class="term" tabindex="0" aria-label="Sortie du script IDOR">$ python3 exploits/02_idor.py
+
+id  | login    | rôle    | IBAN
+----+----------+---------+--------------------------
+1   | alice    | client  | FR76 3000 1000 0112 3456…
+2   | bob      | client  | FR76 3000 4000 0100 0000…
+3   | chloe    | client  | FR76 1820 6000 0150 0000…
+4   | admin    | admin   | FR76 9999 0000 0199 9999…
+
+<b>4 profils récupérés, dont les IBAN, sans authentification.</b></pre>
+          <figcaption>IDOR : toute la base clients lue en changeant un numéro dans l'URL.</figcaption>
+        </figure>
+      </div>
     </div>
   </article>
 
