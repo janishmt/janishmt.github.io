@@ -144,12 +144,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
 /* Projet IoT */
 .term { margin: 0; padding: 1rem 1.1rem; background: #14181D; color: #D5DBE1; border-radius: 10px; font-family: var(--mono); font-size: 0.76rem; line-height: 1.65; overflow-x: auto; white-space: pre; }
 .term b { color: #7FD6A4; font-weight: 500; } .term i { color: #F2B36B; font-style: normal; } .term s { color: #F08B80; text-decoration: none; }
-.iot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.iot rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; } .iot .a rect { fill: var(--accent-soft); stroke: var(--accent); }
-.iot text { fill: var(--ink); font: 600 14px var(--body); } .iot .s { fill: var(--muted); font: 400 12px var(--mono); }
-.iot path { stroke: var(--accent); stroke-width: 2; fill: none; } .iot .off { stroke: var(--muted); stroke-dasharray: 5 5; }
-.iot .on { fill: #2E9E6B; } .iot .deg { fill: #D98A1F; } .iot .ko { fill: #C9493B; }
-.toc .iot { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; aspect-ratio: 16 / 10; margin-bottom: 0.6rem; }
+.shot.fogo img { aspect-ratio: 39 / 80; }
 </style>
 </head>
 <body>
@@ -184,14 +179,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
       <a href="#maires-citoyens" class="pro"><em>Projet phare</em><img src="media/maires_accueil.webp" alt="" loading="lazy" style="object-position: center 20%"><b>Maires &amp; Citoyens</b><span>Application mobile vendue aux mairies, en production · stage de 6 mois chez BEERUS TECH</span><i>Voir le projet →</i></a>
       <a href="#eyetrek"><img src="media/eyetrek_module.jpg" alt="" loading="lazy" style="object-position: center 55%"><b>EyeTrek</b><span>Module d'urgence Android avec détection de chute</span><i>Voir le projet →</i></a>
       <a href="#pickomino"><img src="media/pickomino_jeu.jpg" alt="" loading="lazy" style="object-position: top left"><b>Pickomino</b><span>Jeu de dés et IA Monte-Carlo en Python</span><i>Voir le projet →</i></a>
-      <a href="#iot"><svg class="iot" viewBox="0 0 560 350" aria-hidden="true">
-            <g class="a"><rect x="24" y="105" width="190" height="140" rx="12"/><text x="44" y="140">Application Flutter</text><text class="s" x="44" y="166">découverte</text><text class="s" x="44" y="188">surveillance</text><text class="s" x="44" y="210">température</text></g>
-            <path d="M214 140 L340 65"/><path d="M214 175 H340"/><path class="off" d="M214 210 L340 285"/>
-            <text class="s" x="222" y="80">CoAP / UDP</text>
-            <g><rect x="340" y="30" width="196" height="70" rx="10"/><circle class="on" cx="364" cy="56" r="6"/><text x="380" y="61">Appareil 1</text><text class="s" x="380" y="83">en ligne · 100</text></g>
-            <g><rect x="340" y="140" width="196" height="70" rx="10"/><circle class="deg" cx="364" cy="166" r="6"/><text x="380" y="171">Appareil 2</text><text class="s" x="380" y="193">dégradé · 70</text></g>
-            <g><rect x="340" y="250" width="196" height="70" rx="10"/><circle class="ko" cx="364" cy="276" r="6"/><text x="380" y="281">Appareil 3</text><text class="s" x="380" y="303">hors ligne · 0</text></g>
-          </svg><b>Fogo</b><span>Surveillance d'appareils IoT en CoAP / UDP, Python et Flutter</span><i>Voir le projet →</i></a>
+      <a href="#iot"><img src="media/fogo_liste.png" alt="" loading="lazy" style="object-position: top"><b>Fogo</b><span>Surveillance d'appareils IoT en CoAP / UDP, Python et Flutter</span><i>Voir le projet →</i></a>
       <a href="#microservices"><img src="media/k8s_cluster.png" alt="" loading="lazy" style="object-position: top left"><b>Microservices &amp; Kubernetes</b><span>API REST Node.js, PostgreSQL, Docker, déploiement Kubernetes</span><i>Voir le projet →</i></a>
     </nav>
   </section>
@@ -414,17 +402,12 @@ footer { color: var(--muted); font-size: 0.85rem; }
         </div>
       </div>
       <div>
-        <figure class="wide">
-          <svg class="iot" viewBox="0 0 560 350" role="img" aria-label="L'application Flutter interroge trois appareils en CoAP sur UDP : un en ligne, un dégradé, un hors ligne">
-            <g class="a"><rect x="24" y="105" width="190" height="140" rx="12"/><text x="44" y="140">Application Flutter</text><text class="s" x="44" y="166">découverte</text><text class="s" x="44" y="188">surveillance</text><text class="s" x="44" y="210">température</text></g>
-            <path d="M214 140 L340 65"/><path d="M214 175 H340"/><path class="off" d="M214 210 L340 285"/>
-            <text class="s" x="222" y="80">CoAP / UDP</text>
-            <g><rect x="340" y="30" width="196" height="70" rx="10"/><circle class="on" cx="364" cy="56" r="6"/><text x="380" y="61">Appareil 1</text><text class="s" x="380" y="83">en ligne · 100</text></g>
-            <g><rect x="340" y="140" width="196" height="70" rx="10"/><circle class="deg" cx="364" cy="166" r="6"/><text x="380" y="171">Appareil 2</text><text class="s" x="380" y="193">dégradé · 70</text></g>
-            <g><rect x="340" y="250" width="196" height="70" rx="10"/><circle class="ko" cx="364" cy="276" r="6"/><text x="380" y="281">Appareil 3</text><text class="s" x="380" y="303">hors ligne · 0</text></g>
-          </svg>
-          <figcaption class="mono">L'application suit plusieurs appareils à la fois, chacun avec son statut et son score.</figcaption>
-        </figure>
+        <div class="shots" tabindex="0" aria-label="Captures de l'application Fogo">
+          <figure class="shot fogo"><img src="media/fogo_liste.png" alt="Deux appareils découverts : un en ligne avec un score de 100, un dégradé avec un score de 64" loading="lazy"><figcaption>Découverte</figcaption></figure>
+          <figure class="shot fogo"><img src="media/fogo_temperature.png" alt="Détail d'un appareil, température réglée à 22 degrés" loading="lazy"><figcaption>Réglage à distance</figcaption></figure>
+          <figure class="shot fogo"><img src="media/fogo_alerte.png" alt="Alerte : la valeur doit être comprise entre 15 et 30 degrés" loading="lazy"><figcaption>Valeur refusée</figcaption></figure>
+          <figure class="shot fogo"><img src="media/fogo_panne.png" alt="Le second appareil est passé hors ligne, avec un score de 0" loading="lazy"><figcaption>Panne détectée</figcaption></figure>
+        </div>
         <figure class="wide">
           <pre class="term" tabindex="0"><b>GET coap://127.0.0.1/health</b>
 2.05 Content  1 ms
