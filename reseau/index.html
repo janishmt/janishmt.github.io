@@ -183,7 +183,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
       <p class="role">Réseaux · Cybersécurité · Master Réseaux et Systèmes Autonomes</p>
     </div>
     <div class="intro">
-      <p>Je suis étudiant en Master 2 Informatique <strong>Réseaux et Systèmes Autonomes</strong> à l'Université Paris Cité et je prépare le <strong>CCNA</strong> (examen en décembre 2026). J'ai conçu une <strong>infrastructure réseau d'entreprise multisite</strong> et développé <strong>NetAudit</strong>, un outil Python qui audite la sécurité des configurations Cisco. Côté offensif, j'ai monté un <strong>labo d'exploitation de failles web</strong> (injection SQL, XSS, IDOR).</p>
+      <p>Je suis étudiant en Master 2 Informatique <strong>Réseaux et Systèmes Autonomes</strong> à l'Université Paris Cité et je prépare le <strong>CCNA</strong> (examen en décembre 2026). J'ai conçu une <strong>infrastructure réseau d'entreprise multisite</strong> et développé <strong>NetAudit</strong>, un outil Python qui audite la sécurité des configurations Cisco. Côté offensif, j'ai monté <strong>RedVault</strong>, un labo d'exploitation de failles web (injection SQL, XSS, IDOR).</p>
       <p class="status"><strong>Recherche un stage de fin d'études</strong> 6 mois · dès le 8 février 2027 · Île-de-France</p>
       <div class="links">
         <a class="btn primary" href="#netaudit">Voir NetAudit</a>
@@ -201,7 +201,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
     </div>
     <nav class="toc" aria-label="Projets">
       <a href="#netaudit" class="pro"><em>Projet phare</em><img class="thumb" src="media/agence_top.jpg" alt="" loading="lazy"><b>NetAudit</b><span>Audit automatisé de la sécurité de configurations Cisco, en Python</span><i>Voir le projet →</i></a>
-      <a href="#pentest"><span class="thumb g5" aria-hidden="true">WEB</span><b>Labo de sécurité offensive</b><span>Failles web (injection SQL, XSS, IDOR), exploitation et correctifs en Python</span><i>Voir le projet →</i></a>
+      <a href="#pentest"><img class="thumb" src="media/redvault_cover.svg" alt="" loading="lazy"><b>RedVault</b><span>Labo de sécurité web offensive : injection SQL, XSS, IDOR, exploitation et correctifs</span><i>Voir le projet →</i></a>
       <a href="#lab"><img class="thumb" src="media/lab_net.jpg" alt="" loading="lazy"><b>Infrastructure multisite</b><span>Siège, 2 agences, datacenter et accès Internet sous Cisco IOS</span><i>Voir le projet →</i></a>
       <a href="#ter"><span class="thumb g5" aria-hidden="true">5G</span><b>Latence 5G et IA</b><span>TER : prédire la latence URLLC avec Random Forest, XGBoost et un réseau de neurones</span><i>Voir le projet →</i></a>
       <a href="#iot"><img class="thumb" src="media/fogo_liste.png" alt="" loading="lazy" style="object-position: top"><b>Fogo</b><span>Surveillance d'appareils IoT en CoAP / UDP, Python et Flutter</span><i>Voir le projet →</i></a>
@@ -335,10 +335,14 @@ footer { color: var(--muted); font-size: 0.85rem; }
   <article class="project" id="pentest" aria-labelledby="pt-titre">
     <div class="project-head">
       <p class="mono">Projet personnel · 2026 · Python</p>
-      <h3 id="pt-titre">Labo de sécurité web offensive</h3>
+      <h3 id="pt-titre">RedVault · labo de sécurité web offensive</h3>
       <p class="status">Une application volontairement vulnérable, des scripts qui l'attaquent, puis la version corrigée — la démarche d'un test d'intrusion : trouver, prouver, corriger.</p>
       <ul class="tags"><li>Python</li><li>OWASP Top 10</li><li>Injection SQL</li><li>XSS</li><li>IDOR</li><li>HTTP</li><li>Exploitation</li></ul>
     </div>
+    <figure class="wide cover">
+      <img src="media/redvault_cover.svg" alt="Code source de RedVault : la requête SQL vulnérable, la charge d'attaque admin' -- et la connexion admin obtenue" loading="lazy">
+      <figcaption>Le cœur de la faille : l'entrée utilisateur collée dans la requête SQL, et la charge <code>admin' --</code> qui ouvre le compte admin.</figcaption>
+    </figure>
     <div class="kpis">
       <div class="kpi"><b>4</b><span>failles de l'OWASP Top 10</span></div>
       <div class="kpi"><b>4</b><span>scripts d'exploitation en Python</span></div>

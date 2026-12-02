@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Code source de RedVault : la faille d'injection SQL et la charge d'attaque admin' --">
+  <defs>
+    <style>
+      .bg{fill:#0E1217}
+      .win{fill:#14181D}
+      .mono{font-family:"JetBrains Mono","SF Mono",Menlo,monospace}
+      .name{font-family:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;font-weight:700}
+      .cmt{fill:#7FB089}
+      .str{fill:#E6A86B}
+      .cod{fill:#D5DBE1}
+      .dim{fill:#8A94A1}
+      .ok{fill:#7FD6A4}
+      .red{fill:#F08B80}
+      .acc{fill:#6FA3F2}
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="750"/>
+
+  <!-- titre -->
+  <text x="60" y="78" class="name" font-size="52" fill="#E7ECF2">Red<tspan class="acc">Vault</tspan></text>
+  <text x="60" y="116" class="mono" font-size="23" fill="#8A94A1">Sécurité web offensive · exploitation &amp; correctifs · OWASP Top 10</text>
+
+  <!-- fenêtre éditeur -->
+  <rect x="60" y="150" width="1080" height="548" rx="14" class="win"/>
+  <rect x="60" y="150" width="1080" height="46" rx="14" fill="#1B2129"/>
+  <rect x="60" y="178" width="1080" height="18" fill="#1B2129"/>
+  <circle cx="92" cy="173" r="7" fill="#F08B80"/>
+  <circle cx="118" cy="173" r="7" fill="#E6C072"/>
+  <circle cx="144" cy="173" r="7" fill="#7FD6A4"/>
+  <text x="180" y="180" class="mono" font-size="20" fill="#8A94A1">serveur_vulnerable.py</text>
+
+  <!-- code -->
+  <g class="mono" font-size="25">
+    <text x="96" y="252"><tspan class="cmt"># FAILLE : l'entrée utilisateur est collée dans la requête SQL</tspan></text>
+    <text x="96" y="292"><tspan class="cod">requete = </tspan><tspan class="str">"SELECT id, role FROM utilisateurs "</tspan></text>
+    <text x="96" y="328"><tspan class="cod">          </tspan><tspan class="str">"WHERE identifiant = '"</tspan><tspan class="cod"> + ident + </tspan><tspan class="str">"'"</tspan></text>
+
+    <text x="96" y="400"><tspan class="cmt"># Charge d'attaque envoyée dans le champ identifiant :</tspan></text>
+    <text x="96" y="436"><tspan class="cod">ident = </tspan><tspan class="red">"admin' --"</tspan></text>
+
+    <text x="96" y="508"><tspan class="cmt"># --&gt; la vérification du mot de passe est mise en commentaire</tspan></text>
+    <text x="96" y="544"><tspan class="cmt"># --&gt; connexion en admin, sans connaître le mot de passe</tspan></text>
+
+    <text x="96" y="616"><tspan class="dim">$ </tspan><tspan class="cod">python3 exploits/01_injection_sql.py</tspan></text>
+    <text x="96" y="652"><tspan class="ok">[OK] connexion RÉUSSIE  —  rôle obtenu : admin</tspan></text>
+  </g>
+</svg>
