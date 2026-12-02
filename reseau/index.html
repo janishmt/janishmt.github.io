@@ -68,7 +68,7 @@ code { font-family: var(--mono); font-size: 0.86em; }
 /* Sommaire */
 .section-head { display: grid; gap: 0.5rem; margin-bottom: 1.6rem; }
 .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
-.toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .toc a { position: relative; display: grid; gap: 0.35rem; padding: 0 0 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--ink); align-content: start; }
 .toc a:hover { border-color: var(--accent); }
 .toc a.pro { border: 2px solid var(--accent); }
@@ -160,6 +160,16 @@ footer { color: var(--muted); font-size: 0.85rem; }
   .hero img { width: 96px; height: 96px; }
   .wrap { gap: 3.5rem; padding-block: 2rem 3rem; }
 }
+
+/* Projet IoT */
+.term { margin: 0; padding: 1rem 1.1rem; background: #14181D; color: #D5DBE1; border-radius: 10px; font-family: var(--mono); font-size: 0.76rem; line-height: 1.65; overflow-x: auto; white-space: pre; }
+.term b { color: #7FD6A4; font-weight: 500; } .term i { color: #F2B36B; font-style: normal; } .term s { color: #F08B80; text-decoration: none; }
+.iot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.iot rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; } .iot .a rect { fill: var(--accent-soft); stroke: var(--accent); }
+.iot text { fill: var(--ink); font: 600 14px var(--body); } .iot .s { fill: var(--muted); font: 400 12px var(--mono); }
+.iot path { stroke: var(--accent); stroke-width: 2; fill: none; } .iot .off { stroke: var(--muted); stroke-dasharray: 5 5; }
+.iot .on { fill: #2E9E6B; } .iot .deg { fill: #D98A1F; } .iot .ko { fill: #C9493B; }
+.toc .iot { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; aspect-ratio: 16 / 10; margin-bottom: 0.6rem; }
 </style>
 </head>
 <body>
@@ -194,6 +204,14 @@ footer { color: var(--muted); font-size: 0.85rem; }
       <a href="#netaudit" class="pro"><em>Projet phare</em><img class="thumb" src="media/agence_top.jpg" alt="" loading="lazy"><b>NetAudit</b><span>Audit automatisé de la sécurité de configurations Cisco, en Python</span><i>Voir le projet →</i></a>
       <a href="#lab"><img class="thumb" src="media/lab_net.jpg" alt="" loading="lazy"><b>Infrastructure multisite</b><span>Siège, 2 agences, datacenter et accès Internet sous Cisco IOS</span><i>Voir le projet →</i></a>
       <a href="#ter"><span class="thumb g5" aria-hidden="true">5G</span><b>Latence 5G et IA</b><span>TER : prédire la latence URLLC avec Random Forest, XGBoost et un réseau de neurones</span><i>Voir le projet →</i></a>
+      <a href="#iot"><svg class="iot" viewBox="0 0 560 350" aria-hidden="true">
+            <g class="a"><rect x="24" y="105" width="190" height="140" rx="12"/><text x="44" y="140">Application Flutter</text><text class="s" x="44" y="166">découverte</text><text class="s" x="44" y="188">surveillance</text><text class="s" x="44" y="210">température</text></g>
+            <path d="M214 140 L340 65"/><path d="M214 175 H340"/><path class="off" d="M214 210 L340 285"/>
+            <text class="s" x="222" y="80">CoAP / UDP</text>
+            <g><rect x="340" y="30" width="196" height="70" rx="10"/><circle class="on" cx="364" cy="56" r="6"/><text x="380" y="61">Appareil 1</text><text class="s" x="380" y="83">en ligne · 100</text></g>
+            <g><rect x="340" y="140" width="196" height="70" rx="10"/><circle class="deg" cx="364" cy="166" r="6"/><text x="380" y="171">Appareil 2</text><text class="s" x="380" y="193">dégradé · 70</text></g>
+            <g><rect x="340" y="250" width="196" height="70" rx="10"/><circle class="ko" cx="364" cy="276" r="6"/><text x="380" y="281">Appareil 3</text><text class="s" x="380" y="303">hors ligne · 0</text></g>
+          </svg><b>Fogo</b><span>Surveillance d'appareils IoT en CoAP / UDP, Python et Flutter</span><i>Voir le projet →</i></a>
     </nav>
   </section>
 
@@ -410,6 +428,77 @@ footer { color: var(--muted); font-size: 0.85rem; }
           <figcaption>Les 13 équipements et les liens WAN, retrouvés par NetAudit à partir des configurations.</figcaption>
         </figure>
         <p class="mono">Configurations auditées par NetAudit : score 95/100.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- IoT -->
+  <article class="project" id="iot" aria-labelledby="iot-titre">
+    <div class="project-head">
+      <p class="mono">Test technique réalisé pour Fogo · mars 2026</p>
+      <h3 id="iot-titre">Fogo · surveillance d'appareils IoT</h3>
+      <ul class="tags"><li>CoAP</li><li>UDP</li><li>IoT</li><li>Python · asyncio</li><li>Flutter</li><li>BLoC</li><li>Tests unitaires</li></ul>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="lead">Un mini-écosystème <strong>IoT</strong> complet : un <strong>simulateur d'appareils</strong> en Python et une <strong>application Flutter</strong> qui les découvre sur le réseau local, surveille leur état et règle leur température. Les deux communiquent en <strong>CoAP</strong>, un protocole léger conçu pour les objets connectés, au-dessus d'<strong>UDP</strong>.</p>
+        <div class="block">
+          <h4>Ce que j'ai réalisé</h4>
+          <ul>
+            <li><strong>Simulateur</strong> : serveur CoAP asynchrone (<code>/health</code>, <code>/temperature</code>), capable d'imiter un réseau instable avec de la latence, des pertes de paquets ou un appareil hors ligne.</li>
+            <li><strong>Découverte</strong> : balayage du sous-réseau local en /24 par lots de 20 sondes, avec affichage des appareils dès qu'ils répondent.</li>
+            <li><strong>Surveillance</strong> : un contrôle toutes les 10 secondes, quatre statuts (inconnu, en ligne, dégradé, hors ligne) et un score de santé de 0 à 100 calculé sur la latence et les échecs.</li>
+            <li><strong>Réglage de la température</strong> à distance, limité entre 15 et 30 °C, avec une alerte si la valeur sort des bornes.</li>
+            <li><strong>94 tests</strong> : 28 pour le simulateur, 66 pour l'application.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>Difficulté et solution</h4>
+          <p>UDP ne garantit pas l'arrivée des messages : un paquet perdu ne veut pas dire que l'appareil est en panne. L'application attend donc <strong>trois échecs de suite</strong> avant de le déclarer hors ligne et passe d'abord par un état « dégradé ». Chaque requête a un délai maximal, et un nouveau contrôle ne part jamais tant que le précédent est en cours.</p>
+        </div>
+        <div class="links">
+          <a class="btn" href="https://github.com/janishmt/fogo-ioT-rendu" target="_blank" rel="noopener">Code source sur GitHub →</a>
+        </div>
+      </div>
+      <div>
+        <figure class="wide">
+          <svg class="iot" viewBox="0 0 560 350" role="img" aria-label="L'application Flutter interroge trois appareils en CoAP sur UDP : un en ligne, un dégradé, un hors ligne">
+            <g class="a"><rect x="24" y="105" width="190" height="140" rx="12"/><text x="44" y="140">Application Flutter</text><text class="s" x="44" y="166">découverte</text><text class="s" x="44" y="188">surveillance</text><text class="s" x="44" y="210">température</text></g>
+            <path d="M214 140 L340 65"/><path d="M214 175 H340"/><path class="off" d="M214 210 L340 285"/>
+            <text class="s" x="222" y="80">CoAP / UDP</text>
+            <g><rect x="340" y="30" width="196" height="70" rx="10"/><circle class="on" cx="364" cy="56" r="6"/><text x="380" y="61">Appareil 1</text><text class="s" x="380" y="83">en ligne · 100</text></g>
+            <g><rect x="340" y="140" width="196" height="70" rx="10"/><circle class="deg" cx="364" cy="166" r="6"/><text x="380" y="171">Appareil 2</text><text class="s" x="380" y="193">dégradé · 70</text></g>
+            <g><rect x="340" y="250" width="196" height="70" rx="10"/><circle class="ko" cx="364" cy="276" r="6"/><text x="380" y="281">Appareil 3</text><text class="s" x="380" y="303">hors ligne · 0</text></g>
+          </svg>
+          <figcaption class="mono">L'application suit plusieurs appareils à la fois, chacun avec son statut et son score.</figcaption>
+        </figure>
+        <figure class="wide">
+          <pre class="term" tabindex="0"><b>GET coap://127.0.0.1/health</b>
+2.05 Content  1 ms
+{"device_id": "device-2604",
+ "name": "DeviceSim", "uptime_s": 2}
+
+<b>PUT coap://127.0.0.1/temperature</b>  {"value": 22.5}
+2.04 Changed  1 ms
+{"value": 22.5, "unit": "C"}
+
+<i>simulateur lancé avec --latence 500</i>
+<b>GET coap://127.0.0.1/health</b>
+2.05 Content  503 ms
+
+<i>simulateur lancé avec --hors_ligne</i>
+<b>GET coap://127.0.0.1/health</b>
+<s>délai dépassé après 4 s : appareil injoignable</s></pre>
+          <figcaption class="mono">Échanges CoAP avec le simulateur, en conditions normales puis dégradées.</figcaption>
+        </figure>
+        <div class="block">
+          <h4>Ce que j'en retiens</h4>
+          <ul>
+            <li>Concevoir une application fiable sur un réseau qui ne l'est pas.</li>
+            <li>Choisir un protocole adapté aux objets connectés.</li>
+            <li>Séparer réseau, logique et interface avec le pattern BLoC.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </article>
