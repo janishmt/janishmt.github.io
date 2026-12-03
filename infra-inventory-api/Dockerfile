@@ -6,10 +6,13 @@ WORKDIR /app
 # Correctifs de sécurité du système et des outils pip
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir --upgrade pip setuptools wheel
+    && pip install --no-cache-dir --upgrade pip
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# setuptools / wheel ne servent qu'à l'installation : on les retire de l'image finale
+RUN pip install --no-cache-dir -r requirements.txt \
+    && pip uninstall -y setuptools wheel || true \
+    && find / -path /proc -prune -o -type d -name "setuptools*" -print 2>/dev/null | xargs rm -rf
 
 COPY app ./app
 
