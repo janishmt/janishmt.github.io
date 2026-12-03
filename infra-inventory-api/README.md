@@ -9,7 +9,7 @@ Elle centralise l'inventaire, valide les données (adresses IPv4/IPv6, hostnames
 
 | Domaine | Outils |
 |---|---|
-| Backend | Python 3.12, FastAPI, Pydantic v2 |
+| Backend | Python 3.13, FastAPI, Pydantic v2 |
 | Base de données | PostgreSQL 16, SQLAlchemy 2 (ORM) |
 | Tests | pytest (12 tests, exécutés sur un vrai PostgreSQL en CI) |
 | Qualité | Ruff (lint + format) |

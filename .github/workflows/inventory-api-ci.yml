@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
           cache: pip
           cache-dependency-path: infra-inventory-api/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
@@ -48,7 +48,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build de l'image Docker
         run: docker build -t infra-inventory-api:${{ github.sha }} infra-inventory-api
-      - name: Scan de vulnérabilités (Trivy)
+      - name: Rapport de vulnérabilités (Trivy, toutes sévérités)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: infra-inventory-api:${{ github.sha }}
+          format: table
+          exit-code: "0"
+      - name: Contrôle bloquant (failles CRITICAL / HIGH corrigeables)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
           image-ref: infra-inventory-api:${{ github.sha }}
