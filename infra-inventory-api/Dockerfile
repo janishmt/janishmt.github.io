@@ -12,7 +12,7 @@ COPY requirements.txt .
 # setuptools / wheel ne servent qu'à l'installation : on les retire de l'image finale
 RUN pip install --no-cache-dir -r requirements.txt \
     && (pip uninstall -y setuptools wheel || true) \
-    && find / -path /proc -prune -o -type d -name "setuptools*" -print 2>/dev/null | xargs rm -rf
+    && find / -path /proc -prune -o -name "setuptools*" -print 2>/dev/null | xargs rm -rf
 
 COPY app ./app
 

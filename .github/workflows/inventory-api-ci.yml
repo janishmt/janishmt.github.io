@@ -60,7 +60,7 @@ jobs:
       - name: Failles trouvées (annotations)
         run: |
           jq -r '.Results[]? | .Target as $t | .Vulnerabilities[]? |
-            "::warning title=\(.Severity) \(.VulnerabilityID)::\(.PkgName) \(.InstalledVersion) -> \(.FixedVersion) (\($t))"' trivy-report.json | head -40
+            "::warning title=\(.Severity) \(.VulnerabilityID)::\(.PkgName) \(.InstalledVersion) -> \(.FixedVersion) (\(.PkgPath // $t))"' trivy-report.json | head -40
       - name: Contrôle bloquant (failles CRITICAL / HIGH corrigeables)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
