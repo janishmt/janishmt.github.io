@@ -203,6 +203,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
       <a href="#netaudit" class="pro"><em>Projet phare</em><img class="thumb" src="media/agence_top.jpg" alt="" loading="lazy"><b>NetAudit</b><span>Audit automatisé de la sécurité de configurations Cisco, en Python</span><i>Voir le projet →</i></a>
       <a href="#pentest"><img class="thumb" src="media/redvault_cover.svg" alt="" loading="lazy"><b>RedVault</b><span>Labo de sécurité web offensive : injection SQL, XSS, IDOR, exploitation et correctifs</span><i>Voir le projet →</i></a>
       <a href="#lab"><img class="thumb" src="media/lab_net.jpg" alt="" loading="lazy"><b>Infrastructure multisite</b><span>Siège, 2 agences, datacenter et accès Internet sous Cisco IOS</span><i>Voir le projet →</i></a>
+      <a href="#vpn"><img class="thumb" src="media/vpn_16.jpg" alt="" loading="lazy" style="object-position: top left"><b>VPN et cryptographie</b><span>IPsec / IKEv2, OpenVPN et WireGuard : chiffrement, échange de clés, attaques et post-quantique</span><i>Voir le projet →</i></a>
       <a href="#ter"><span class="thumb g5" aria-hidden="true">5G</span><b>Latence 5G et IA</b><span>TER : prédire la latence URLLC avec Random Forest, XGBoost et un réseau de neurones</span><i>Voir le projet →</i></a>
       <a href="#iot"><img class="thumb" src="media/fogo_liste.png" alt="" loading="lazy" style="object-position: top"><b>Fogo</b><span>Surveillance d'appareils IoT en CoAP / UDP, Python et Flutter</span><i>Voir le projet →</i></a>
     </nav>
@@ -231,6 +232,12 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <p class="what">ACL standard et étendues, port security, DHCP Snooping, Dynamic ARP Inspection, BPDU Guard, administration en SSH uniquement.</p>
         <p class="proof"><span>Projets</span> Infrastructure multisite, NetAudit</p>
         <p class="tech">ACL, DHCP Snooping, DAI, SSH</p>
+      </div>
+      <div class="skill">
+        <h3>Sécuriser les communications</h3>
+        <p class="what">Choisir et expliquer un VPN : tunnels IPsec (ESP, IKEv2), TLS, WireGuard ; chiffrement AEAD, échange de clés Diffie-Hellman, PKI ; contre-mesures face au MitM, au rejeu et au downgrade.</p>
+        <p class="proof"><span>Projet</span> VPN et cryptographie</p>
+        <p class="tech">IPsec, IKEv2, AES-GCM, ECDH, X.509</p>
       </div>
       <div class="skill">
         <h3>Auditer la conformité</h3>
@@ -503,6 +510,68 @@ id  | login    | rôle    | IBAN
   </article>
 
   <!-- IoT -->
+  <!-- VPN -->
+  <article class="project" id="vpn" aria-labelledby="vpn-titre">
+    <div class="project-head">
+      <p class="mono">Projet de cryptographie des réseaux · Master RSA · Université Paris Cité · équipe de 4</p>
+      <h3 id="vpn-titre">VPN : protocoles et cryptographie</h3>
+      <ul class="tags"><li>IPsec</li><li>IKEv2</li><li>OpenVPN</li><li>WireGuard</li><li>TLS 1.3</li><li>AES-256-GCM</li><li>ChaCha20-Poly1305</li><li>ECDH · Curve25519</li><li>PKI X.509</li><li>ML-KEM</li></ul>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="lead">Comment sécuriser des communications sur un réseau public ? Nous avons décortiqué ce qui se passe dans un <strong>VPN</strong>, primitive par primitive, puis comparé les trois protocoles modernes : <strong>IPsec</strong>, <strong>OpenVPN</strong> et <strong>WireGuard</strong>. Conclusion : un VPN est une composition de briques cryptographiques, et aucun protocole n'est universel.</p>
+        <div class="block">
+          <h4>Ce que nous avons étudié</h4>
+          <ul>
+            <li><strong>Mécanismes</strong> : encapsulation, interface de tunnel, architectures site à site et point à site.</li>
+            <li><strong>Chiffrement symétrique AEAD</strong> : AES-256-GCM (accéléré par AES-NI) et ChaCha20-Poly1305 (rapide sans accélération matérielle, d'où son choix pour le mobile et WireGuard).</li>
+            <li><strong>Échange de clés</strong> : Diffie-Hellman / ECDH sur Curve25519, et <strong>Perfect Forward Secrecy</strong> grâce aux clés éphémères.</li>
+            <li><strong>Authentification et intégrité</strong> : certificats X.509 / PKI, HMAC-SHA2.</li>
+            <li><strong>IPsec</strong> : AH contre ESP, et négociation <strong>IKEv2</strong> en deux phases (IKE SA, puis Child SA).</li>
+            <li><strong>OpenVPN</strong> : canal de contrôle TLS 1.3 et canal de données AES-256-GCM. <strong>WireGuard</strong> : suite cryptographique fixe, handshake Noise, environ 4 000 lignes de code.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>Sécurité et limites</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Menace</th><th>Contre-mesure</th></tr></thead>
+              <tbody>
+                <tr><td>Man-in-the-Middle</td><td>Validation de la chaîne de certificats X.509</td></tr>
+                <tr><td>Rejeu</td><td>Nonces, horodatage, fenêtre anti-rejeu d'IPsec</td></tr>
+                <tr><td>Downgrade</td><td>Suite fixe de WireGuard, TLS 1.3</td></tr>
+                <tr><td>Ordinateur quantique</td><td>Échange hybride ECDH + ML-KEM (NIST FIPS 203) dans IKEv2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Un VPN ne rend pas anonyme : la confiance passe du réseau au fournisseur, et la taille et le rythme des paquets restent visibles.</p>
+        </div>
+      </div>
+      <div>
+        <figure class="wide">
+          <img src="media/vpn_16.jpg" alt="Diapositive IPsec : modes AH et ESP, et échange de clés IKEv2 en deux phases" loading="lazy">
+          <figcaption class="mono">IPsec : AH ou ESP, puis IKEv2 négocie les Security Associations en deux phases.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="media/vpn_19.jpg" alt="Tableau comparatif IPsec, OpenVPN et WireGuard : chiffrement, performance, complexité, usage" loading="lazy">
+          <figcaption class="mono">Comparatif des trois protocoles : il n'existe pas de VPN universel, le choix dépend du contexte.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="media/vpn_13.jpg" alt="Synthèse : échange de clés, chiffrement, authentification et intégrité dans un VPN" loading="lazy">
+          <figcaption class="mono">Un VPN = échange de clés + chiffrement AEAD + authentification PKI.</figcaption>
+        </figure>
+        <div class="block">
+          <h4>Ce que j'en retiens</h4>
+          <ul>
+            <li>Expliquer un tunnel IPsec / IKEv2 de bout en bout.</li>
+            <li>Choisir les primitives cryptographiques selon le matériel et la menace.</li>
+            <li>Anticiper la transition post-quantique (ML-KEM) des VPN.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
   <article class="project" id="iot" aria-labelledby="iot-titre">
     <div class="project-head">
       <p class="mono">Test technique réalisé pour Fogo · mars 2026</p>
